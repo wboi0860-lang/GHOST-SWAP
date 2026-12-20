@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #07070a;
+    color: #f4f3f8;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07070a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+@keyframes swap-logo-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes swap-glow-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 42px rgba(167, 139, 250, 0.92));
+  }
+}
+
+@keyframes swap-bar-fill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-swap-logo {
+  animation:
+    swap-logo-enter 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    swap-glow-breathe 1.8s ease-in-out 750ms infinite;
+}
+
+.animate-swap-bar {
+  animation: swap-bar-fill 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes swap-marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-swap-marquee-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: swap-marquee-ltr 10s linear infinite;
+}
+
+.animate-swap-marquee-ltr-slow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: swap-marquee-ltr 12s linear infinite;
+}
