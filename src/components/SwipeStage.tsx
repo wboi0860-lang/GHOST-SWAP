@@ -839,7 +839,7 @@ export function SwipeStage({
                   style={{ opacity: hateOpacity }}
                   className="absolute top-12 right-6 z-20 border-4 border-rose-500 text-rose-400 font-display font-extrabold text-2xl tracking-wider px-4 py-1.5 rounded-xl rotate-12 pointer-events-none bg-black/50"
                 >
-                  HATE
+                  PASS
                 </motion.div>
                 <motion.div
                   style={{ opacity: likeOpacity }}

@@ -954,7 +954,7 @@ export function LikesAndVipView({
               className="w-full min-h-[52px] px-5 rounded-2xl bg-gradient-to-r from-[#2E1065] via-[#6D28D9] to-[#7C3AED] hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#2E1065]/25 cursor-pointer"
             >
               <Plus className="w-5 h-5 shrink-0" />
-              <span>+ Create Post ({user.posts_count} / 3)</span>
+              <span>Create Post ({user.posts_count} / 3)</span>
             </button>
           )}
 

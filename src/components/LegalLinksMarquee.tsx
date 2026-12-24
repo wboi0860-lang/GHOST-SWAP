@@ -24,7 +24,7 @@ export function LegalLinksMarquee() {
         aria-label="Terms and Conditions"
         className="min-h-[44px] w-full px-3 rounded-xl bg-white hover:bg-violet-50 border border-zinc-200 hover:border-violet-300 text-zinc-800 hover:text-violet-700 text-xs font-bold flex items-center overflow-hidden transition-colors shadow-sm"
       >
-        <MarqueeLabel text="Terms and Conditions" slow />
+        <span className="text-sm font-semibold">Terms</span>
       </a>
 
       <a
@@ -34,7 +34,7 @@ export function LegalLinksMarquee() {
         aria-label="Privacy Policy"
         className="min-h-[44px] w-full px-3 rounded-xl bg-white hover:bg-violet-50 border border-zinc-200 hover:border-violet-300 text-zinc-800 hover:text-violet-700 text-xs font-bold flex items-center overflow-hidden transition-colors shadow-sm"
       >
-        <MarqueeLabel text="Privacy Policy" />
+        <span className="text-sm font-semibold">Privacy</span>
       </a>
     </div>
   );
