@@ -437,8 +437,13 @@ async function persistItemFlagsInSupabase(
   });
 }
 
-const sessionSecret =
-  process.env['SESSION_SECRET'] || crypto.randomBytes(32).toString('hex');
+let _sessionSecret: string | undefined;
+function getSessionSecret(): string {
+  if (!_sessionSecret) {
+    _sessionSecret = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
+  }
+  return _sessionSecret;
+}
 
 let supabaseClient: SupabaseClient | null = null;
 function getSupabase(): SupabaseClient | null {
