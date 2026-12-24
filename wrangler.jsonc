@@ -1,5 +1,5 @@
 {
-  "name": "ghost-swap-backend",
+  "name": "ghost-swap-backend","keep_vars": true,
   "main": "worker.ts",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": [
