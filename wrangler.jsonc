@@ -20,8 +20,11 @@
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["WsHub"] }
   ],
-  "triggers": {
+    "triggers": {
     "crons": ["0 * * * *"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "r2_buckets": [
+    { "binding": "R2_BUCKET", "bucket_name": "fynite-swap-users" }
+  ]
 }
