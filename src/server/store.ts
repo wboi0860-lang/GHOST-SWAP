@@ -697,7 +697,7 @@ export function signSessionToken(
     'utf8',
   ).toString('base64url');
   const sig = crypto
-    .createHmac('sha256', sessionSecret)
+    .createHmac('sha256', getSessionSecret())
     .update(payload)
     .digest('base64url');
   return `${payload}.${sig}`;
@@ -709,7 +709,7 @@ export function verifySessionTokenPayload(token: string): SessionTokenPayload | 
   const payload = parts[0] || '';
   const sig = parts[1] || '';
   const expected = crypto
-    .createHmac('sha256', sessionSecret)
+    .createHmac('sha256', getSessionSecret())
     .update(payload)
     .digest('base64url');
   const sigBuf = Buffer.from(sig);
@@ -6015,7 +6015,7 @@ export function startVipCheckout(
     'utf8',
   ).toString('base64url');
   const sig = crypto
-    .createHmac('sha256', sessionSecret)
+    .createHmac('sha256', getSessionSecret())
     .update(payload)
     .digest('base64url');
   return {
@@ -6038,7 +6038,7 @@ function verifyVipCheckoutToken(
   const payload = parts[0] || '';
   const sig = parts[1] || '';
   const expected = crypto
-    .createHmac('sha256', sessionSecret)
+    .createHmac('sha256', getSessionSecret())
     .update(payload)
     .digest('base64url');
   const sigBuf = Buffer.from(sig);
