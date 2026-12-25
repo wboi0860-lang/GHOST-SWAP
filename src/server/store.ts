@@ -393,7 +393,7 @@ function setItemStatusFlags(itemId: string, patch: ItemStatusFlag): void {
                                                   // Filesystem not available on Cloudflare Workers.
                                                       // Supabase already saved the flag, so ignore this.
                                                         }
-                                                        } }
+                                                        }
     
   
   function collectItemPhotoUrls(item: any): string[] {
@@ -654,7 +654,7 @@ export async function getCurrentDeviceFingerprint(
   fresh = false,
 ): Promise<string | null> {
   const cached = currentDeviceFpCache.get(ghostId);
-  if (!fresh && cached && Date.now() - cached.fetchedAt < DEVICE_FP_CACHE_TTL_MS) {
+  if (!fresh && cached && Date.now() - cached.fetchedAt DEVICE_FP_CACHE_TTL_MS) {
     return cached.fp;
   }
 
@@ -676,7 +676,7 @@ export async function getCurrentDeviceFingerprint(
   }
 
   const db = readLocalDb();
-  const user = db.users.find((u) => u.ghost_id === ghostId);
+  const user = db.users.find((u) = u.ghost_id === ghostId);
   const fp = user?.device_fingerprint_id ?? null;
   setCachedDeviceFingerprint(ghostId, fp);
   return fp;
