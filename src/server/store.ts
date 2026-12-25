@@ -654,7 +654,7 @@ export async function getCurrentDeviceFingerprint(
   fresh = false,
 ): Promise<string | null> {
   const cached = currentDeviceFpCache.get(ghostId);
-  if (!fresh && cached && Date.now() - cached.fetchedAt DEVICE_FP_CACHE_TTL_MS) {
+  if (!fresh && cached && Date.now() - cached.fetchedAt < DEVICE_FP_CACHE_TTL_MS) {
     return cached.fp;
   }
 
