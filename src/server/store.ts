@@ -360,30 +360,45 @@ function getItemStatusFlag(itemId: string): ItemStatusFlag | undefined {
   return readItemFlagsMap()[itemId];
 }
 
-function setItemStatusFlag(itemId: string, patch: ItemStatusFlag): void {
-  const map = readItemFlagsMap();
-  map[itemId] = { ...map[itemId], ...patch };
-  fs.writeFileSync(ITEM_FLAGS_PATH, JSON.stringify(map, null, 2), 'utf8');
-}
+function setItemStatusFlags(itemId: string, patch: ItemStatusFlag): void {
+    try {
+        const map = readItemFlagsMap();
+            map[itemId] = { ...map[itemId], ...patch };
+                fs.writeFileSync(ITEM_FLAGS_PATH, JSON.stringify(map, null, 2), 'utf8');
+                  } catch {}
+                  }
 
-function deleteItemStatusFlag(itemId: string): void {
-  const map = readItemFlagsMap();
-  if (itemId in map) {
-    delete map[itemId];
-    fs.writeFileSync(ITEM_FLAGS_PATH, JSON.stringify(map, null, 2), 'utf8');
+                  function deleteItemStatusFlag(itemId: string): void {
+                    try {
+                        const map = readItemFlagsMap();
+                            if (itemId in map) {
+                                  delete map[itemId];
+                                        fs.writeFileSync(ITEM_FLAGS_PATH, JSON.stringify(map, null, 2), 'utf8');
+                                            }
+                                              } catch {}
+                                              }
+
+}
   }
-}
-
-function collectItemPhotoUrls(item: {
-  photo_urls?: unknown;
-  images?: unknown;
-  image_url?: unknown;
-}): string[] {
-  const set = new Set<string>();
-  if (Array.isArray(item.photo_urls)) {
-    for (const u of item.photo_urls) {
-      if (typeof u === 'string' && u.trim()) set.add(u.trim());
+    function setItemStatusFlag(itemId: string, status: 'swapped' | 'held' | 'active') {
+        try {
+            const flags = readItemFlagsMap();
+                if (status === 'active') {
+                      delete flags[itemId];
+                          } else {
+                                flags[itemId] = status;
+                                    }
+                                        fs.mkdirSync(path.dirname(ITEM_FLAGS_PATH), { recursive: true });
+                                            fs.writeFileSync(ITEM_FLAGS_PATH, JSON.stringify(flags), 'utf8');
+                                              } catch {
+                                                  // Filesystem not available on Cloudflare Workers.
+                                                      // Supabase already saved the flag, so ignore this.
+                                                        }
+                                                        }
     }
+  }
+  function collectItemPhotoUrls(item: any): string[] {
+      const set = new Set<string>();
   }
   if (Array.isArray(item.images)) {
     for (const u of item.images) {
