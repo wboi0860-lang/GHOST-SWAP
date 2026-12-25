@@ -365,9 +365,8 @@ function setItemStatusFlags(itemId: string, patch: ItemStatusFlag): void {
         const map = readItemFlagsMap();
             map[itemId] = { ...map[itemId], ...patch };
                 fs.writeFileSync(ITEM_FLAGS_PATH, JSON.stringify(map, null, 2), 'utf8');
-                  } catch {}
-                  }
-
+                  } catch {} }
+                  
                   function deleteItemStatusFlag(itemId: string): void {
                     try {
                         const map = readItemFlagsMap();
@@ -378,8 +377,8 @@ function setItemStatusFlags(itemId: string, patch: ItemStatusFlag): void {
                                               } catch {}
                                               }
 
-}
-  }
+
+  
     function setItemStatusFlag(itemId: string, status: 'swapped' | 'held' | 'active') {
         try {
             const flags = readItemFlagsMap();
@@ -395,8 +394,8 @@ function setItemStatusFlags(itemId: string, patch: ItemStatusFlag): void {
                                                       // Supabase already saved the flag, so ignore this.
                                                         }
                                                         }
-    }
-  }
+    
+  
   function collectItemPhotoUrls(item: any): string[] {
       const set = new Set<string>();
   }
@@ -409,7 +408,7 @@ function setItemStatusFlags(itemId: string, patch: ItemStatusFlag): void {
     set.add(item.image_url.trim());
   }
   return Array.from(set);
-}
+
 
 async function persistItemFlagsInSupabase(
   sb: SupabaseClient,
