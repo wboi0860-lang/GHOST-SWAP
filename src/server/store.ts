@@ -393,12 +393,12 @@ function setItemStatusFlags(itemId: string, patch: ItemStatusFlag): void {
                                                   // Filesystem not available on Cloudflare Workers.
                                                       // Supabase already saved the flag, so ignore this.
                                                         }
-                                                        }
+                                                        } }
     
   
   function collectItemPhotoUrls(item: any): string[] {
       const set = new Set<string>();
-  }
+  
   if (Array.isArray(item.images)) {
     for (const u of item.images) {
       if (typeof u === 'string' && u.trim()) set.add(u.trim());
@@ -407,7 +407,7 @@ function setItemStatusFlags(itemId: string, patch: ItemStatusFlag): void {
   if (typeof item.image_url === 'string' && item.image_url.trim()) {
     set.add(item.image_url.trim());
   }
-  return Array.from(set);
+  return Array.from(set); }
 
 
 async function persistItemFlagsInSupabase(
