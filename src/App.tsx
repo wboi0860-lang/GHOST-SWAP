@@ -46,7 +46,7 @@ import type {
   PublicUserProfile,
   SwapItem,
 } from './types';
-
+ 
 type ActiveTab = 'swipe' | 'likes' | 'chats' | 'profile';
 
 export default function App() {
