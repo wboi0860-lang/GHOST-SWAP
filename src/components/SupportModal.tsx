@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import type { GhostUser } from '../types';
 
-export const SUPPORT_EMAIL = 'ytrut444@gmail.com';
+export const SUPPORT_EMAIL = 'swapapp.support@gmail.com';
 
 interface SupportModalProps {
   user: GhostUser;
