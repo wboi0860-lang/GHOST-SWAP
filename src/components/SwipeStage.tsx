@@ -397,9 +397,9 @@ export function SwipeStage({
   return (
     <div className="flex flex-col lg:flex-row h-full w-full overflow-hidden">
       {/* Main Full-Screen Swipe Stage */}
-      <div className="flex-1 flex flex-col min-h-0 px-2 sm:px-5 pt-2 pb-18 lg:pb-5">
+      <div className="flex-1 flex flex-col min-h-0 px-2 sm:px-5 pt-1 pb-18 lg:pb-5">
         {/* Top Full-Width Tall Search (Items or SWAP Number) + Category Filter */}
-        <div className="flex flex-col gap-2 pb-2.5 shrink-0">
+        <div className="flex flex-col gap-1.5 pb-1.5 shrink-0">
           <form
             onSubmit={handleSearchSubmit}
             className="w-full flex items-center gap-2"
@@ -410,10 +410,10 @@ export function SwipeStage({
                 type="text"
                 value={searchInput}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search items (phones, bags, hoodies...) or SWAP Number"
+                placeholder=" (phones, bags, hoodies...) or SWAP Number"
                 aria-label="Search items or SWAP Number"
                 maxLength={60}
-                className="w-full h-13 pl-12 pr-10 rounded-2xl bg-[#14121E] border border-violet-500/40 text-sm sm:text-base text-white placeholder:text-zinc-300 focus:outline-none focus:border-violet-400 shadow-sm"
+                className="w-full h-10 pl-12 pr-10 rounded-2xl bg-[#14121E] border border-violet-500/40 text-sm sm:text-base text-white placeholder:text-zinc-300 focus:outline-none focus:border-violet-400 shadow-sm"
               />
               {(searchInput || searchQuery) && (
                 <button
@@ -429,7 +429,7 @@ export function SwipeStage({
             <button
               type="submit"
               disabled={searching || (!searchInput.trim() && !searchQuery)}
-              className="h-13 px-5 sm:px-6 rounded-2xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-sm font-bold text-white flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-10 px-4 sm:px-6 rounded-2xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-sm font-bold text-white flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Search className="w-5 h-5 shrink-0" />
               <span>{searching ? 'Finding...' : 'Search'}</span>
@@ -466,7 +466,7 @@ export function SwipeStage({
                   key={cat}
                   type="button"
                   onClick={() => onChangeCategory(cat)}
-                  className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`min-h-[30px] px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active
                       ? 'bg-violet-600 text-white'
                       : 'bg-[#121119] text-zinc-400 hover:text-white border border-white/[0.06]'
@@ -483,7 +483,7 @@ export function SwipeStage({
             <button
               type="button"
               onClick={() => setMobileChatsOpen((v) => !v)}
-              className="w-full min-h-[40px] px-3.5 rounded-xl bg-[#111018] border border-white/[0.08] flex items-center justify-between gap-2 text-xs text-white cursor-pointer"
+              className="w-full min-h-[34px] px-3.5 rounded-xl bg-[#111018] border border-white/[0.08] flex items-center justify-between gap-2 text-xs text-white cursor-pointer"
             >
               <span className="flex items-center gap-2 font-semibold">
                 <MessageSquare className="w-3.5 h-3.5 text-violet-400" />
