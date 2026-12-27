@@ -54,7 +54,7 @@ import {
   toggleItemHold,
   unfollowUserBySwapNumber,
   updateUserAvatar,
-  updateUserLocation,
+  updateUserLocation,  updateUserArea,
   updateUserUsername,
   upgradeUserToVip,
   verifySessionTokenPayload,
@@ -439,7 +439,19 @@ async function startServer(): Promise<void> {
       res.status(400).json({ error: msg });
     }
   });
+  app.post('/api/profile/area', requireGhostAuth, async (req: AuthRequest, res: Response) => {
+        try {
+              const area = typeof req.body?.area === 'string' ? req.body.area : '';
+                    if (!area.trim()) return res.status(400).json({ error: 'Area is required.' });
+                          const user = await updateUserArea(req.ghostId!, area, req.authUserId);
+                                res.json({ user });
+                                    } catch (err) {
+                                          const msg = err instanceof Error ? err.message : 'Failed to update area.';
+                                                res.status(400).json({ error: msg });
+                                                    }
+                                                      });
 
+  }
   app.post('/api/profile/location', requireGhostAuth, async (req: AuthRequest, res: Response) => {
     try {
       const latitude = Number(req.body?.latitude);
