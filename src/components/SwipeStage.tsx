@@ -824,7 +824,7 @@ export function SwipeStage({
                 )}
 
                 {/* Swipe Up Next Photo Visual Cue */}
-                {activePhotos.length > 1 && (
+                {activePhotos.length > 1 && ( hintSwipes < 3 && 
                   <motion.div
                     style={{ opacity: nextPhotoHintOpacity }}
                     className="absolute bottom-36 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-black/75 border border-violet-400/50 text-xs font-bold text-violet-200 flex items-center gap-1.5 pointer-events-none"
