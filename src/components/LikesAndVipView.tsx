@@ -491,7 +491,7 @@ export function LikesAndVipView({
 
   // PROFILE VIEW: Light Background + Darker Purple Curved Header + ONE Overlapping White Card + Create Post + Posted Items
   const locationLabel =
-    user.area ||
+    (user.area && !/^x+$/i.test(user.area.trim()) ? user.area : null) ||
     (myItems[0]?.country ? myItems[0].country.replace(' · ', ', ') : 'Verify to set Area');
   const memberSince = new Date(user.created_at).toLocaleDateString('en-US', {
     month: 'short',
