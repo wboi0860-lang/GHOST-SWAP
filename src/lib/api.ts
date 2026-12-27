@@ -256,6 +256,14 @@ export async function acceptTerms(): Promise<GhostUser> {
   });
   return data.user;
 }
+export async function updateProfileArea(area: string): Promise<GhostUser> {
+    const data = await requestJson<{ user: GhostUser }>('/api/profile/area', {
+        method: 'POST',
+            body: JSON.stringify({ area }),
+              });
+                return data.user;
+                }
+
 
 export async function updateLiveLocation(
   latitude: number,
