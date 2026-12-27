@@ -38,6 +38,7 @@ import {
   submitSwipe,
   updateProfileAvatar,
   updateUsername,
+    updateProfileArea,
   uploadPhotoToR2,
 } from '../lib/api';
 import { enhancePhotoFile } from '../lib/photoEnhancer';
@@ -112,6 +113,8 @@ export function LikesAndVipView({
 
   const [usernameInput, setUsernameInput] = useState(user.username);
   const [usernameSaved, setUsernameSaved] = useState(false);
+    const [areaInput, setAreaInput] = useState(user.area || '');
+      const [areaSaved, setAreaSaved] = useState(false);
 
   const [matchingId, setMatchingId] = useState<string | null>(null);
   const [copiedSwap, setCopiedSwap] = useState(false);
@@ -223,7 +226,20 @@ export function LikesAndVipView({
       setActionError(err instanceof Error ? err.message : 'Failed to save username.');
     }
   }
-
+  async function handleSaveArea(e: FormEvent) {
+      e.preventDefault();
+          if (!areaInput) return;
+              setActionError(null);
+                  setAreaSaved(false);
+                      try {
+                            const updated = await updateProfileArea(areaInput);
+                                  onUserUpdated(updated);
+                                        setAreaInput(updated.area || areaInput);
+                                              setAreaSaved(true);
+                                                  } catch (err) {
+                                                        setActionError(err instanceof Error ? err.message : 'Failed to save country.');
+                                                            }
+                                                              }
 
   async function handleCopySwapNumber() {
     try {
@@ -881,7 +897,30 @@ export function LikesAndVipView({
               </form>
             )}
           </div>
-
+              <div className="pt-3">
+                                <div className="text-xs text-zinc-500 font-medium">Country</div>
+                                                <form onSubmit={(e) => void handleSaveArea(e)} className="flex gap-2 pt-1">
+                                                                  <select
+                                                                                      value={areaInput}
+                                                                                                          onChange={(e) => { setAreaInput(e.target.value); setAreaSaved(false); }}
+                                                                                                                              className="min-w-0 flex-1 px-3.5 py-3 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-900 focus:outline-none"
+                                                                                                                                                >
+                                                                                                                                                                    <option value="">Select country</option>
+                                                                                                                                                                                        {(Intl as any).supportedValuesOf('region').map((code: string) => {
+                                                                                                                                                                                                              const name = new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code;
+                                                                                                                                                                                                                                    return <option key={code} value={name}>{name}</option>;
+                                                                                                                                                                                                                                                        })}
+                                                                                                                                                                                                                                                                          </select>
+                                                                                                                                                                                                                                                                                            <button
+                                                                                                                                                                                                                                                                                                                type="submit"
+                                                                                                                                                                                                                                                                                                                                    disabled={!areaInput || areaInput === user.area}
+                                                                                                                                                                                                                                                                                                                                                        className="px-5 rounded-xl bg-[#2E1065] hover:bg-[#3B0764] text-white text-xs font-semibold disabled:opacity-40"
+                                                                                                                                                                                                                                                                                                                                                                          >
+                                                                                                                                                                                                                                                                                                                                                                                              Save
+                                                                                                                                                                                                                                                                                                                                                                                                                </button>
+                                                                                                                                                                                                                                                                                                                                                                                                                                </form>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                {areaSaved && <p className="pt-2 text-xs text-emerald-600">Country saved.</p>}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                              </div>
           {/* 5. Scam Support & Help (Direct Email — No Admin Portal) */}
           <div className="px-5 py-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5 min-w-0">
