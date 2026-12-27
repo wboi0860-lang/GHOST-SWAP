@@ -2331,6 +2331,32 @@ export async function acceptUserTerms(
   writeLocalDb(db);
   return (await getUserProfile(ghostId, authUserIdOverride))!;
 }
+export async function updateUserArea(
+    ghostId: string,
+      area: string,
+        authUserIdOverride?: string | null,
+        ): Promise<GhostUser> {
+          const cleaned = area.trim();
+            const sb = getSupabase();
+              if (sb) {
+                  const { error } = await sb
+                        .from('users')
+                              .update({ area: cleaned })
+                                    .eq('ghost_id', ghostId);
+                                        if (error) throw new Error(`Failed to update area in Supabase: ${error.message}`);
+                                            return getUserProfile(ghostId, authUserIdOverride);
+                                              }
+                                                const db = await readLocalDB();
+                                                  const idx = db.users.findIndex((u) => u.ghost_id === ghostId);
+                                                    if (idx === -1) throw new Error('User not found');
+                                                      db.users[idx] = {
+                                                          ...db.users[idx],
+                                                              area: cleaned,
+                                                                };
+                                                                  await writeLocalDB(db);
+                                                                    return getUserProfile(ghostId, authUserIdOverride);
+                                                                    }
+
 
 export async function updateUserLocation(
   ghostId: string,
