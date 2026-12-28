@@ -38,12 +38,12 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 export type PaymentType = 'swap_fee' | 'vip_weekly' | 'vip_monthly';
 
 export const PAYSTACK_PAYMENT_LINKS: Record<PaymentType, string> = {
-  swap_fee: 'https://paystack.shop/pay/gnohuhck2c',
+  swap_fee: 'https://paystack.shop/pay/blfetcbj2o'
   vip_weekly: 'https://paystack.shop/pay/hbj9msik2y',
   vip_monthly: 'https://paystack.shop/pay/dh9by14akn',
 };
 
-export const PAYMENT_AMOUNTS_NGN: Record<PaymentType, number> = {
+export const : Record<PaymentType, number> = {
   swap_fee: 6924,
   vip_weekly: 6924,
   vip_monthly: 20774,
@@ -4794,7 +4794,7 @@ async function recordVerifiedPaymentInTable(
   const userEmail = normalizeEmailForPayment(input.user_email);
   const reference = input.reference.trim();
   const createdAt = input.created_at || new Date().toISOString();
-  const expectedAmount = PAYMENT_AMOUNTS_NGN[input.payment_type];
+  const expectedAmount = [input.payment_type];
   const recordedAmount = Math.max(expectedAmount, Math.round(input.amount));
 
   if (sb) {
@@ -4972,7 +4972,7 @@ async function verifyPaystackTransactionOnServer(
   const tx = verifyJson.data;
   const currency = String(tx.currency || '').toUpperCase();
   const amountNgn = Math.round(Number(tx.amount || 0) / 100);
-  const expectedNgn = PAYMENT_AMOUNTS_NGN[paymentType];
+  const expectedNgn = [paymentType];
 
   if (currency !== 'NGN') {
     throw new Error(`Invalid payment currency (${currency || 'unknown'}). Expected NGN.`);
@@ -5148,11 +5148,11 @@ export async function processPaystackWebhookPayment(eventData: {
     paymentType = 'swap_fee';
   } else if (meta.kind === 'swap_toll_fee' || meta.match_id) {
     paymentType = 'swap_fee';
-  } else if (meta.plan === 'monthly' || amountNgn === PAYMENT_AMOUNTS_NGN.vip_monthly) {
+  } else if (meta.plan === 'monthly' || amountNgn === .vip_monthly) {
     paymentType = 'vip_monthly';
   } else if (meta.plan === 'weekly') {
     paymentType = 'vip_weekly';
-  } else if (amountNgn === PAYMENT_AMOUNTS_NGN.swap_fee) {
+  } else if (amountNgn === .swap_fee) {
     paymentType = 'swap_fee';
   }
 
@@ -5160,7 +5160,7 @@ export async function processPaystackWebhookPayment(eventData: {
     return { handled: false };
   }
 
-  const expectedNgn = PAYMENT_AMOUNTS_NGN[paymentType];
+  const expectedNgn = [paymentType];
   if (!Number.isFinite(amountNgn) || amountNgn < expectedNgn) {
     throw new Error(
       `Webhook payment amount (${amountNgn} NGN) is below required ${expectedNgn} NGN for ${paymentType}.`,
@@ -5339,7 +5339,7 @@ export async function initSwapTollCheckout(
     reference: existingPayment?.reference || '',
     checkoutUrl: PAYSTACK_PAYMENT_LINKS.swap_fee,
     amountUsd: PAYMENT_AMOUNTS_USD.swap_fee,
-    amountNgn: PAYMENT_AMOUNTS_NGN.swap_fee,
+    amountNgn: .swap_fee,
     paymentType: 'swap_fee',
     alreadyVerifiedInPayments: Boolean(existingPayment),
     paystackConfigured: Boolean((process.env['PAYSTACK_SECRET_KEY'] || '').trim()),
@@ -6064,7 +6064,7 @@ export function startVipCheckout(
     plan,
     paymentType,
     amountUsd: PAYMENT_AMOUNTS_USD[paymentType],
-    amountNgn: PAYMENT_AMOUNTS_NGN[paymentType],
+    amountNgn: [paymentType],
   };
 }
 
