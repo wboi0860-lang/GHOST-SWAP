@@ -5144,7 +5144,7 @@ export async function processPaystackWebhookPayment(eventData: {
     paymentType = 'vip_monthly';
   } else if (slug.includes('hbj9msik2y')) {
     paymentType = 'vip_weekly';
-  } else if (slug.includes('gnohuhck2c')) {
+  } else if (slug.includes('blfetcbj2o')) {
     paymentType = 'swap_fee';
   } else if (meta.kind === 'swap_toll_fee' || meta.match_id) {
     paymentType = 'swap_fee';

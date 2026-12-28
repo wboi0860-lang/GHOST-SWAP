@@ -302,7 +302,7 @@ export function ChatWorkspace({
       setPaystackSession(session);
       setPaystackRefInput(session.alreadyVerifiedInPayments ? session.reference : '');
       if (!session.alreadyVerifiedInPayments) {
-        window.open('https://paystack.shop/pay/gnohuhck2c', '_blank');
+        window.open('https://paystack.shop/pay/blfetcbj2o', '_blank');
       }
     } catch (err) {
       setChatError(err instanceof Error ? err.message : 'Could not start Paystack checkout.');
@@ -1158,7 +1158,7 @@ export function ChatWorkspace({
                       <button
                         type="button"
                         onClick={() =>
-                          window.open('https://paystack.shop/pay/gnohuhck2c', '_blank')
+                          window.open('https://paystack.shop/pay/blfetcbj2o', '_blank')
                         }
                         className="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
                       >
