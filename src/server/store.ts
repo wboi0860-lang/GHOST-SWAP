@@ -29,7 +29,7 @@ const CREATOR_100K_THRESHOLD = 100000;
 const FREE_DAILY_SWIPES = 30;
 const VIP_DAILY_SWIPES = 50;
 const FREE_MAX_POSTS = 3;
-const SWAP_PROTECT_AMOUNT_USD = 5;
+const SWAP_PROTECT_AMOUNT_USD = 3;
 const VIP_WEEKLY_USD = 5;
 const VIP_MONTHLY_USD = 15;
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -38,13 +38,13 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 export type PaymentType = 'swap_fee' | 'vip_weekly' | 'vip_monthly';
 
 export const PAYSTACK_PAYMENT_LINKS: Record<PaymentType, string> = {
-  swap_fee: 'https://paystack.shop/pay/blfetcbj2o' ,
+  swap_fee: 'https://paystack.shop/pay/kdocvn02jk',
   vip_weekly: 'https://paystack.shop/pay/hbj9msik2y',
   vip_monthly: 'https://paystack.shop/pay/dh9by14akn',
 };
 
 export const PAYMENT_AMOUNTS_NGN: Record<PaymentType, number> = {
-  swap_fee: 6924,
+  swap_fee: 4154,
   vip_weekly: 6924,
   vip_monthly: 20774,
 };
@@ -5144,7 +5144,7 @@ export async function processPaystackWebhookPayment(eventData: {
     paymentType = 'vip_monthly';
   } else if (slug.includes('hbj9msik2y')) {
     paymentType = 'vip_weekly';
-  } else if (slug.includes('blfetcbj2o')) {
+  } else if (slug.includes('kdocvn02jk')) {
     paymentType = 'swap_fee';
   } else if (meta.kind === 'swap_toll_fee' || meta.match_id) {
     paymentType = 'swap_fee';
@@ -5326,7 +5326,7 @@ export async function initSwapTollCheckout(
   }
 
   if (!isParticipant) throw new Error('Unauthorized match access.');
-  if (alreadyPaid) throw new Error('You already paid the $5 SWAP fee.');
+  if (alreadyPaid) throw new Error('You already paid the $3SWAP fee.');
 
   const userEmail = normalizeEmailForPayment(profile.google_email || profile.email);
   const existingPayment = await findSuccessfulSwapFeePayment(
@@ -5468,7 +5468,7 @@ export async function completeSwapTollPayment(
     );
     if (!verifiedPayment) {
       throw new Error(
-        'No verified $5 SWAP fee payment found yet. Complete payment on Paystack and enter your receipt reference.',
+        'No verified $3SWAP fee payment found yet. Complete payment on Paystack and enter your receipt reference.',
       );
     }
   }
@@ -5625,7 +5625,7 @@ export async function markShippedForMatch(
     const isB = match.user_b_ghost_id === ghostId;
     if (!isA && !isB) throw new Error('Unauthorized match access.');
     if (!TESTING_UNLOCK_ALL && (!match.user_a_paid || !match.user_b_paid)) {
-      throw new Error('Both users must pay $5 Swap Protect before shipping.');
+      throw new Error('Both users must pay $3Swap Protect before shipping.');
     }
 
     const now = new Date().toISOString();
@@ -5653,7 +5653,7 @@ export async function markShippedForMatch(
   const isB = match.user_b_ghost_id === ghostId;
   if (!isA && !isB) throw new Error('Unauthorized match access.');
   if (!TESTING_UNLOCK_ALL && (!match.user_a_paid || !match.user_b_paid)) {
-    throw new Error('Both users must pay $5 Swap Protect before shipping.');
+    throw new Error('Both users must pay $3Swap Protect before shipping.');
   }
 
   const now = new Date().toISOString();
@@ -5682,7 +5682,7 @@ export async function markReceivedForMatch(
     const isB = match.user_b_ghost_id === ghostId;
     if (!isA && !isB) throw new Error('Unauthorized match access.');
     if (!TESTING_UNLOCK_ALL && (!match.user_a_paid || !match.user_b_paid)) {
-      throw new Error('Both users must pay the $5 deposit first.');
+      throw new Error('Both users must pay the $3deposit first.');
     }
     if (match.escrow_status === 'disputed') {
       throw new Error('This swap is under dispute review.');
@@ -5734,7 +5734,7 @@ export async function markReceivedForMatch(
   const isB = match.user_b_ghost_id === ghostId;
   if (!isA && !isB) throw new Error('Unauthorized match access.');
   if (!TESTING_UNLOCK_ALL && (!match.user_a_paid || !match.user_b_paid)) {
-    throw new Error('Both users must pay the $5 deposit first.');
+    throw new Error('Both users must pay the $3deposit first.');
   }
   if (match.escrow_status === 'disputed') {
     throw new Error('This swap is under dispute review.');

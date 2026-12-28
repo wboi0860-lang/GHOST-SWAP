@@ -302,7 +302,7 @@ export function ChatWorkspace({
       setPaystackSession(session);
       setPaystackRefInput(session.alreadyVerifiedInPayments ? session.reference : '');
       if (!session.alreadyVerifiedInPayments) {
-        window.open('https://paystack.shop/pay/blfetcbj2o', '_blank');
+        window.open('https://paystack.shop/pay/kdocvn02jk', '_blank');
       }
     } catch (err) {
       setChatError(err instanceof Error ? err.message : 'Could not start Paystack checkout.');
@@ -432,12 +432,12 @@ export function ChatWorkspace({
       return 'All Chats, Make Swap & Full-Screen Area Map Unlocked';
     }
     if (match.map_unlocked) {
-      return 'Toll Paid ($5 each / $10 total) — Area Map UNLOCKED';
+      return 'Toll Paid ($3each / $6 total) — Area Map UNLOCKED';
     }
     if (match.i_paid && !match.partner_paid) {
-      return 'Your $5 fee is paid — Waiting for partner to pay $5 via Paystack to unlock Map';
+      return 'Your $3fee is paid — Waiting for partner to pay $3via Paystack to unlock Map';
     }
-    return 'Map is LOCKED. Both users must pay the $5 SWAP fee via Paystack ($10 total, non-refundable).';
+    return 'Map is LOCKED. Both users must pay the $3SWAP fee via Paystack ($6 total, non-refundable).';
   }
 
   return (
@@ -834,14 +834,14 @@ export function ChatWorkspace({
                           className="min-h-[44px] px-5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 shadow-md shadow-violet-950/40 cursor-pointer"
                         >
                           <Handshake className="w-4 h-4" />
-                          <span>SWAP · Pay $5 Fee</span>
+                          <span>SWAP · Pay $3Fee</span>
                         </button>
                       )}
 
                       {activeMatch.i_paid && !activeMatch.map_unlocked && (
                         <span className="min-h-[44px] px-4 rounded-xl bg-violet-600/20 border border-violet-500/40 text-violet-200 text-xs font-semibold flex items-center gap-2">
                           <ShieldCheck className="w-4 h-4" />
-                          $5 Toll Paid (Waiting Partner)
+                          $3Toll Paid (Waiting Partner)
                         </span>
                       )}
                     </>
@@ -1070,12 +1070,12 @@ export function ChatWorkspace({
         />
       )}
 
-      {/* PAYSTACK $5 TOLL GATE MODAL (NON-REFUNDABLE ADMIN FEE) */}
+      {/* PAYSTACK $3TOLL GATE MODAL (NON-REFUNDABLE ADMIN FEE) */}
       {!TESTING_UNLOCK_ALL && swapConfirmOpen && activeMatch && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Paystack $5 SWAP Toll Gate"
+          aria-label="Paystack $3SWAP Toll Gate"
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <div className="w-full max-w-md rounded-3xl bg-[#111018] border border-violet-500/35 p-6 space-y-5 shadow-2xl">
@@ -1086,7 +1086,7 @@ export function ChatWorkspace({
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-white">
-                    Paystack Toll Gate · $5 SWAP Fee
+                    Paystack Toll Gate · $3SWAP Fee
                   </h3>
                   <p className="text-xs text-zinc-400">
                     {activeMatch.partner_full_name || `@${activeMatch.partner_username}`} · {activeMatch.partner_area || activeMatch.partner_swap_number}
@@ -1114,7 +1114,7 @@ export function ChatWorkspace({
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-white/[0.08] text-violet-200">
                 <span>Total per swap:</span>
-                <strong className="text-white font-mono-tabular">$10</strong>
+                <strong className="text-white font-mono-tabular">$6</strong>
               </div>
               <div className="text-xs text-amber-300 font-semibold pt-1">
                 Admin fee via Paystack — NOT returned and NOT a deposit.
@@ -1142,7 +1142,7 @@ export function ChatWorkspace({
                 >
                   {actionBusy === 'init_paystack'
                     ? 'Preparing Paystack...'
-                    : 'Proceed to Pay $5 via Paystack'}
+                    : 'Proceed to Pay $3via Paystack'}
                 </button>
               </div>
             ) : (
@@ -1151,14 +1151,14 @@ export function ChatWorkspace({
                   <div className="flex items-center justify-between gap-2 text-xs text-violet-100">
                     <span>
                       {paystackSession.alreadyVerifiedInPayments
-                        ? 'Verified $5 payment found for your account!'
-                        : '1. Complete $5 checkout on Paystack:'}
+                        ? 'Verified $3payment found for your account!'
+                        : '1. Complete $3checkout on Paystack:'}
                     </span>
                     {!paystackSession.alreadyVerifiedInPayments && (
                       <button
                         type="button"
                         onClick={() =>
-                          window.open('https://paystack.shop/pay/blfetcbj2o', '_blank')
+                          window.open('https://paystack.shop/pay/kdocvn02jk', '_blank')
                         }
                         className="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
                       >

@@ -798,7 +798,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  // Paystack $5 SWAP Toll Gate (non-refundable admin fee)
+  // Paystack $3SWAP Toll Gate (non-refundable admin fee)
   app.post('/api/matches/:id/paystack/init', requireGhostAuth, async (req: AuthRequest, res: Response) => {
     try {
       const matchId = req.params['id'] || '';
@@ -832,7 +832,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  // Legacy route delegating to Paystack $5 SWAP Toll Gate
+  // Legacy route delegating to Paystack $3SWAP Toll Gate
   app.post('/api/matches/:id/pay-protect', requireGhostAuth, async (req: AuthRequest, res: Response) => {
     try {
       const matchId = req.params['id'] || '';

@@ -71,10 +71,10 @@ export function SwapTrackingMap({ match }: SwapTrackingMapProps) {
 
   const escrowLine =
     match.escrow_status === 'completed_released'
-      ? 'Paystack $5 Fee Paid · Swap Completed'
+      ? 'Paystack $3Fee Paid · Swap Completed'
       : match.escrow_status === 'forfeited_refunded'
         ? 'Swap Closed'
-        : 'Paystack Toll: $5 each ($10 total)';
+        : 'Paystack Toll: $3each ($6 total)';
 
   return (
     <div className="rounded-2xl bg-[#111018] border border-white/[0.08] p-4 space-y-3">

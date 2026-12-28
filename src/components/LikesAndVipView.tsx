@@ -1167,7 +1167,7 @@ export function LikesAndVipView({
             )}
 
             <div className="space-y-3">
-              {/* A. VIP WEEKLY - $5 / week */}
+              {/* A. VIP WEEKLY - $5/ week */}
               <div className="rounded-2xl bg-[#0A0812] border border-violet-500/40 p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div>
@@ -1175,10 +1175,10 @@ export function LikesAndVipView({
                       VIP Weekly
                     </div>
                     <div className="font-display text-2xl font-extrabold text-white mt-0.5">
-                      $5 <span className="text-xs font-medium text-zinc-400">/ week</span>
+                      $3<span className="text-xs font-medium text-zinc-400">/ week</span>
                     </div>
                   </div>
-                  <span className="text-[11px] text-zinc-400">$5 every week</span>
+                  <span className="text-[11px] text-zinc-400">$5every week</span>
                 </div>
                 <button
                   type="button"

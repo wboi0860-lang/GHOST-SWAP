@@ -253,7 +253,7 @@ export function ChatLiveMapModal({
           </div>
           <p className="text-xs text-zinc-400 mt-0.5 truncate">
             {!isMapOpen
-              ? 'Map locked · Pay the $5 SWAP fee via Paystack to unlock'
+              ? 'Map locked · Pay the $3SWAP fee via Paystack to unlock'
               : distanceLabel
                 ? `${partnerAreaLabel} · ${distanceLabel}`
                 : `${partnerAreaLabel} · Area only (exact house hidden)`}
@@ -271,7 +271,7 @@ export function ChatLiveMapModal({
         </button>
       </header>
 
-      {/* LOCKED VIEW: Before Both Users Pay the $5 Paystack Fee */}
+      {/* LOCKED VIEW: Before Both Users Pay the $3Paystack Fee */}
       {!isMapOpen ? (
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#09080E] via-[#130A22] to-[#07070A]">
           <div className="max-w-md w-full rounded-3xl bg-[#111018] border border-violet-500/35 p-7 space-y-5 shadow-2xl">
@@ -284,17 +284,17 @@ export function ChatLiveMapModal({
               </h3>
               <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 Before payment, you cannot see yourself or the other user on the map. Both User One and User Two must pay the{' '}
-                <strong className="text-white">$5 SWAP fee ($10 total)</strong> via Paystack to unlock the{' '}
+                <strong className="text-white">$3 SWAP fee ($6 total)</strong> via Paystack to unlock the{' '}
                 <strong className="text-white">Area-Only Map</strong>.
               </p>
             </div>
 
             <div className="rounded-2xl bg-[#09080E] border border-white/[0.08] p-3.5 text-xs text-zinc-400 space-y-1 text-left">
               <div>
-                Your $5 fee: <strong className={match.i_paid ? 'text-emerald-300' : 'text-amber-300'}>{match.i_paid ? 'Paid ✓' : 'Not paid yet'}</strong>
+                Your $3 fee: <strong className={match.i_paid ? 'text-emerald-300' : 'text-amber-300'}>{match.i_paid ? 'Paid ✓' : 'Not paid yet'}</strong>
               </div>
               <div>
-                {partnerName} $5 fee: <strong className={match.partner_paid ? 'text-emerald-300' : 'text-amber-300'}>{match.partner_paid ? 'Paid ✓' : 'Waiting'}</strong>
+                {partnerName} $3 fee: <strong className={match.partner_paid ? 'text-emerald-300' : 'text-amber-300'}>{match.partner_paid ? 'Paid ✓' : 'Waiting'}</strong>
               </div>
             </div>
 
@@ -303,7 +303,7 @@ export function ChatLiveMapModal({
               onClick={onClose}
               className="w-full min-h-[48px] rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold cursor-pointer"
             >
-              {match.i_paid ? 'Back to Swap Chat' : 'Pay $5 SWAP Fee to Unlock Map'}
+              {match.i_paid ? 'Back to Swap Chat' : 'Pay $3SWAP Fee to Unlock Map'}
             </button>
           </div>
         </div>

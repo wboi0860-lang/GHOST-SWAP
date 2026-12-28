@@ -1185,7 +1185,7 @@ export function SwipeStage({
         <div className="pt-6 border-t border-white/[0.07] space-y-2 text-xs text-zinc-400">
           <div className="font-semibold text-zinc-200">How SWAP Works</div>
           <p className="leading-relaxed">
-            Pay $5 each via Paystack ($10/swap, non-refundable) → Area Map unlocks → Meet in public &amp; swap.
+            Pay $3each via Paystack ($6/swap, non-refundable) → Area Map unlocks → Meet in public &amp; swap.
           </p>
         </div>
       </aside>
