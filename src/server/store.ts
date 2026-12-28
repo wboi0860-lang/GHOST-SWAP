@@ -5339,7 +5339,7 @@ export async function initSwapTollCheckout(
     reference: existingPayment?.reference || '',
     checkoutUrl: PAYSTACK_PAYMENT_LINKS.swap_fee,
     amountUsd: PAYMENT_AMOUNTS_USD.swap_fee,
-    amountNgn: .swap_fee,
+    amountNgn: PAYMENT_AMOUNTS_NGN.swap_fee,
     paymentType: 'swap_fee',
     alreadyVerifiedInPayments: Boolean(existingPayment),
     paystackConfigured: Boolean((process.env['PAYSTACK_SECRET_KEY'] || '').trim()),
