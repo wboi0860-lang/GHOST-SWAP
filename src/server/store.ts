@@ -38,7 +38,7 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 export type PaymentType = 'swap_fee' | 'vip_weekly' | 'vip_monthly';
 
 export const PAYSTACK_PAYMENT_LINKS: Record<PaymentType, string> = {
-  swap_fee: 'https://paystack.shop/pay/blfetcbj2o'
+  swap_fee: 'https://paystack.shop/pay/blfetcbj2o' ,
   vip_weekly: 'https://paystack.shop/pay/hbj9msik2y',
   vip_monthly: 'https://paystack.shop/pay/dh9by14akn',
 };
