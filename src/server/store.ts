@@ -43,7 +43,7 @@ export const PAYSTACK_PAYMENT_LINKS: Record<PaymentType, string> = {
   vip_monthly: 'https://paystack.shop/pay/dh9by14akn',
 };
 
-export const :  PAYMENT_AMOUNTS_NGN Record<PaymentType, number> = {
+export const :  PAYMENT_AMOUNTS_NGN: Record<PaymentType, number> = {
   swap_fee: 6924,
   vip_weekly: 6924,
   vip_monthly: 20774,
