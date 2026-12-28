@@ -146,13 +146,19 @@ export default {
 
       if (path === '/api/webhooks/paystack' && method === 'POST') {
         const rawBody = Buffer.from(await req.arrayBuffer());
-        const secret = (process.env['PAYSTACK_SECRET_KEY'] || '').trim();
-        if (!secret) return json({ error: 'Paystack webhook cannot be verified because PAYSTACK_SECRET_KEY is not configured.' }, 503);
-        const sig = req.headers.get('x-paystack-signature') || '';
-        const expected = crypto.createHmac('sha512', secret).update(rawBody).digest('hex');
-        const sigBuf = Buffer.from(sig, 'utf8'); const expBuf = Buffer.from(expected, 'utf8');
-        if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf))
-          return json({ error: 'Invalid Paystack webhook signature.' }, 401);
+        const secrets = [process.env.PAYSTACK_SECRET_KEY, process.env.TEST_PAYSTACK_SECRET_KEY]
+          .map((s) => (s || "").trim())
+            .filter(Boolean);
+            if (!secrets.length) return json({ error: "Missing PAYSTACK_SECRET_KEY" }, 500);
+            const sig = req.headers.get("x-paystack-signature") || "";
+            let valid = false;
+            for (const secret of secrets) {
+              const expected = crypto.createHmac("sha512", secret).update(rawBody).digest("hex");
+                const sigBuf = Buffer.from(sig, "utf8");
+                  const expBuf = Buffer.from(expected, "utf8");
+                    if (sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf)) valid = true;
+                    }
+                    if (!valid) return json({ error: "Invalid Paystack webhook signature" }, 401);
         const event = JSON.parse(rawBody.toString('utf8') || '{}');
         if (event.event === 'charge.success' && event.data?.status === 'success') {
           const result: any = await processPaystackWebhookPayment({
