@@ -5148,11 +5148,11 @@ export async function processPaystackWebhookPayment(eventData: {
     paymentType = 'swap_fee';
   } else if (meta.kind === 'swap_toll_fee' || meta.match_id) {
     paymentType = 'swap_fee';
-  } else if (meta.plan === 'monthly' || amountNgn === .vip_monthly) {
+  } else if (meta.plan === 'monthly' || amountNgn === PAYMENT_AMOUNTS_NGN.vip_monthly) {
     paymentType = 'vip_monthly';
-  } else if (meta.plan === 'weekly') {
+  } else if (meta.plan === 'weekly' || amountNgn === PAYMENT_AMOUNTS_NGN.vip_weekly) {
     paymentType = 'vip_weekly';
-  } else if (amountNgn === .swap_fee) {
+} else if (amountNgn === PAYMENT_AMOUNTS_NGN.swap_fee) {
     paymentType = 'swap_fee';
   }
 
@@ -5160,7 +5160,7 @@ export async function processPaystackWebhookPayment(eventData: {
     return { handled: false };
   }
 
-  const expectedNgn = [paymentType];
+  const expectedNgn = PAYMENT_AMOUNTS_NGN[paymentType];
   if (!Number.isFinite(amountNgn) || amountNgn < expectedNgn) {
     throw new Error(
       `Webhook payment amount (${amountNgn} NGN) is below required ${expectedNgn} NGN for ${paymentType}.`,
