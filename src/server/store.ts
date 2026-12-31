@@ -4329,7 +4329,7 @@ function enrichAndSortMessages(
   return enriched.sort((a, b) =>
       a.created_at.localeCompare(b.created_at)
       );
-
+}
 export async function getMessagesForMatch(
   ghostId: string,
   matchId: string,
