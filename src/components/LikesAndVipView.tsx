@@ -258,7 +258,7 @@ export function LikesAndVipView({
                                                                 setActionError(err instanceof Error ? err.message : 'Failed to save name.');
                                                                     }
                                                                       }
-
+                                                                    }
   async function handleCopySwapNumber() 
     try {
       await navigator.clipboard.writeText(user.swap_number);
