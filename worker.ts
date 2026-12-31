@@ -15,7 +15,7 @@ import {
   recordSwipe, reportMatchDispute, sendMessageInMatch, setCachedAuthUserId,
   setGhostUserPin, setUserLiveStatus, startVipCheckout, toggleItemHold,
   unfollowUserBySwapNumber, updateUserAvatar, updateUserLocation,
-  updateUserUsername, updateUserArea, upgradeUserToVip, verifySessionTokenPayload, type VipPlan,
+  updateUserUsername, updateUserArea, upgradeUserToVip, verifySessionTokenPayload,updateUserFullName,  type VipPlan,
 } from './src/server/store.ts';
 import { ITEM_CATEGORIES, ITEM_CONDITIONS, type ChatMessage, type ItemCategory, type ItemCondition } from './src/types.ts';
 
@@ -216,7 +216,8 @@ export default {
         catch (err) { return json({ error: errMsg(err, 'Failed to update username.') }, 400); }
       }
       if (path === '/api/profile/area' && method === 'POST') { try { return json({ user: await updateUserArea(gid, str(b.area)) }); } catch (err) { return json({ error: errMsg(err, 'Failed to update country.') }, 400); } }
-    if (path === '/api/profile/avatar' && method === 'POST') {
+      if (path === '/api/profile/name' && method === 'POST') { try { const user = await updateUserFullName(gid, str(b.full_name), authUserId); return json({ user }); } catch (err) { return json({ error: errMsg(err, 'Failed to update name.') }, 400); } }
+      if (path === '/api/profile/avatar' && method === 'POST') {
         try { return json({ user: await updateUserAvatar(gid, typeof b.avatar_url === 'string' ? b.avatar_url : null) }); }
         catch (err) { return json({ error: errMsg(err, 'Failed to update profile avatar.') }, 400); }
       }

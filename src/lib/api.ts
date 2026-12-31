@@ -264,6 +264,14 @@ export async function updateProfileArea(area: string): Promise<GhostUser> {
                 return data.user;
                 }
 
+export async function updateProfileName(fullName: string): Promise<GhostUser> {
+    const data = await requestJson<{ user: GhostUser }>('/api/profile/name', {
+        method: 'POST',
+            body: JSON.stringify({ full_name: fullName }),
+              });
+                return data.user;
+                }
+
 
 export async function updateLiveLocation(
   latitude: number,

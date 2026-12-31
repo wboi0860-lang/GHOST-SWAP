@@ -2357,6 +2357,30 @@ export async function updateUserArea(
                                                                     return getUserProfile(ghostId, authUserIdOverride);
                                                                     }
 
+export async function updateUserFullName(
+    ghostId: string,
+      fullName: string,
+        authUserIdOverride?: string | null,
+        ): Promise<GhostUser> {
+          const cleaned = fullName.trim().slice(0, 40);
+            if (cleaned.length < 2) throw new Error('Name is too short.');
+              const sb = getSupabase();
+                if (sb) {
+                    const { error } = await sb
+                          .from('users')
+                                .update({ full_name: cleaned })
+                                      .eq('ghost_id', ghostId);
+                                          if (error) throw new Error(`Failed to update name: ${error.message}`);
+                                              return getUserProfile(ghostId, authUserIdOverride);
+                                                }
+                                                  const db = readLocalDb();
+                                                    const idx = db.users.findIndex((u) => u.ghost_id === ghostId);
+                                                      if (idx === -1) throw new Error('User not found.');
+                                                        db.users[idx] = { ...db.users[idx], full_name: cleaned };
+                                                          await writeLocalDb(db);
+                                                            return getUserProfile(ghostId, authUserIdOverride);
+                                                            }
+
 
 export async function updateUserLocation(
   ghostId: string,

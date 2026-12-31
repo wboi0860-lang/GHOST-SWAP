@@ -19,7 +19,7 @@ import {
   MapPin,
   MessageSquare,
   PauseCircle,
-  PlayCircle,
+  Pencil,  PlayCircle,
   Plus,
   Settings,
   Sparkles,
@@ -39,7 +39,7 @@ import {
   updateProfileAvatar,
   updateUsername,
     updateProfileArea,
-  uploadPhotoToR2,
+  uploadPhotoToR2,  updateProfileName,
 } from '../lib/api';
 import { enhancePhotoFile } from '../lib/photoEnhancer';
 import { TESTING_UNLOCK_ALL } from '../shared/testingMode';
@@ -175,7 +175,9 @@ export function LikesAndVipView({
       setAvatarSaving(false);
     }
   }
-
+  const [editingName, setEditingName] = useState(false);
+    const [nameInput, setNameInput] = useState(user.full_name ?? '');
+      const [nameSaved, setNameSaved] = useState(false);
   async function handleAvatarSelect(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -241,7 +243,23 @@ export function LikesAndVipView({
                                                             }
                                                               }
 
-  async function handleCopySwapNumber() {
+  async function handleSaveName(e: FormEvent) {
+        e.preventDefault();
+            if (!nameInput.trim()) return;
+                setActionError(null);
+                    setNameSaved(false);
+                        try {
+                              const updated = await updateProfileName(nameInput.trim());
+                                    onUserUpdated(updated);
+                                          setNameInput(updated.full_name || nameInput.trim());
+                                                setNameSaved(true);
+                                                      setEditingName(false);
+                                                          } catch (err) {
+                                                                setActionError(err instanceof Error ? err.message : 'Failed to save name.');
+                                                                    }
+                                                                      }
+
+  }  async function handleCopySwapNumber() {
     try {
       await navigator.clipboard.writeText(user.swap_number);
       setCopiedSwap(true);
@@ -854,7 +872,48 @@ export function LikesAndVipView({
             </div>
           )}
 
-          {/* 4. Chat Username + Edit */}
+          <div className="px-5 py-4 space-y-3">
+                      <div className="flex items-center justify-between gap-3">
+                                    <div className="flex items-center gap-3.5 min-w-0">
+                                                    <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#2E1065] flex items-center justify-center shrink-0">
+                                                                      <Pencil className="w-5 h-5" />
+                                                                                      </div>
+                                                                                                      <div className="min-w-0">
+                                                                                                                        <div className="text-xs text-zinc-500 font-medium">Display Name</div>
+                                                                                                                                          <div className="text-sm font-bold text-zinc-900 truncate">
+                                                                                                                                                              {user.full_name || 'Not set'}
+                                                                                                                                                                                </div>
+                                                                                                                                                                                                </div>
+                                                                                                                                                                                                              </div>
+                                                                                                                                                                                                                            <button
+                                                                                                                                                                                                                                            type="button"
+                                                                                                                                                                                                                                                            onClick={() => setEditingName((v) => !v)}
+                                                                                                                                                                                                                                                                            className="min-h-[38px] px-4 rounded-xl bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#2E1065] text-xs font-bold shrink-0"
+                                                                                                                                                                                                                                                                                          >
+                                                                                                                                                                                                                                                                                                          {editingName ? 'Cancel' : 'Edit'}
+                                                                                                                                                                                                                                                                                                                        </button>
+                                                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                                                {editingName && (
+                                                                                                                                                                                                                                                                                                                                                              <form onSubmit={(e) => void handleSaveName(e)} className="flex gap-2 pt-1">
+                                                                                                                                                                                                                                                                                                                                                                              <input
+                                                                                                                                                                                                                                                                                                                                                                                                type="text"
+                                                                                                                                                                                                                                                                                                                                                                                                                  maxLength={60}
+                                                                                                                                                                                                                                                                                                                                                                                                                                    value={nameInput}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      onChange={(e) => setNameInput(e.target.value)}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        placeholder="Enter your name"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          className="flex-1 h-11 px-3.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm font-medium outline-none"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          />
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <button
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            type="submit"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              className="min-h-[44px] px-5 rounded-xl bg-[#2E1065] hover:bg-[#3B0764] text-white text-xs font-bold"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              >
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Save
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </button>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </form>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          )}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      {nameSaved && <div className="text-xs font-bold text-emerald-600">Name saved.</div>}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          {/* 4. Chat Username + Edit */}
           <div className="px-5 py-4 space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
