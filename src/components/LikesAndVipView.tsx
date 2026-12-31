@@ -213,6 +213,8 @@ export function LikesAndVipView({
       setAvatarSaving(false);
     }
   }
+}
+
 
   async function handleSaveUsername(e: FormEvent) {
     e.preventDefault();
@@ -227,6 +229,9 @@ export function LikesAndVipView({
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Failed to save username.');
     }
+      }
+
+    }
   }
   async function handleSaveArea(e: FormEvent) {
       e.preventDefault();
@@ -240,7 +245,10 @@ export function LikesAndVipView({
                                               setAreaSaved(true);
                                                   } catch (err) {
                                                         setActionError(err instanceof Error ? err.message : 'Failed to save country.');
-                                                            }
+                                                  }
+                                                    }
+
+                                                      }
                                                               }
 
   async function handleSaveName(e: FormEvent) {
@@ -256,18 +264,20 @@ export function LikesAndVipView({
                                                       setEditingName(false);
                                                           } catch (err) {
                                                                 setActionError(err instanceof Error ? err.message : 'Failed to save name.');
-                                                                    }
+                                                          }
+                                                            }
+                                                              }
                                                                       }
                                                                     
-  async function handleCopySwapNumber() 
+    async function handleCopySwapNumber() {}
     try {
-      await navigator.clipboard.writeText(user.swap_number);
+      await navigator.clipboard.writeText(user.);
       setCopiedSwap(true);
       setTimeout(() => setCopiedSwap(false), 1800);
     } catch {
       setCopiedSwap(false);
     }
-  
+  }
 
   async function handleToggleHoldItem(item: SwapItem) {
     if (itemActionBusyId || item.is_swapped) return;
@@ -324,6 +334,10 @@ export function LikesAndVipView({
       setItemActionMessage(`"${target.title}" deleted.`);
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Could not delete item.');
+    }
+      }
+    }
+    }
     } finally {
       setItemActionBusyId(null);
     }
@@ -372,6 +386,8 @@ export function LikesAndVipView({
       setActivating(false);
     }
   }
+}
+
 
   async function handleSwapBack(like: IncomingLike) {
     if (!like.offered_item || matchingId) return;
@@ -389,7 +405,10 @@ export function LikesAndVipView({
     } finally {
       setMatchingId(null);
     }
-  }
+  }  
+ }
+}
+
 
   if (mode === 'likes') {
     const likesUnlocked = TESTING_UNLOCK_ALL || user.is_vip || likesData.is_vip;
@@ -492,7 +511,7 @@ export function LikesAndVipView({
                     <div>
                       <div className="text-xs font-mono-tabular text-violet-300">
                         {like.liker_username ? `@${like.liker_username}` : ''}{' '}
-                        {like.liker_swap_number || ''}
+                        {like.liker_ || ''}
                       </div>
                       <h3 className="font-display text-base font-bold text-white mt-0.5 truncate">
                         {like.offered_item?.title || 'Offered Swap Item'}
@@ -688,7 +707,7 @@ export function LikesAndVipView({
             </div>
 
             <div className="mt-0.5 font-mono-tabular text-lg sm:text-xl font-extrabold tracking-wide text-white">
-              #{user.swap_number}
+              #{user.}
             </div>
 
             <div className="mt-2.5 inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-medium">
@@ -752,7 +771,7 @@ export function LikesAndVipView({
               <div className="min-w-0">
                 <div className="text-xs text-zinc-500 font-medium">SWAP Number</div>
                 <div className="font-mono-tabular text-base font-bold text-zinc-900 truncate">
-                  {user.swap_number}
+                  {user.}
                 </div>
               </div>
             </div>
@@ -1381,7 +1400,7 @@ export function LikesAndVipView({
 
             <div className="rounded-2xl bg-[#F6F5FA] p-4 space-y-1 text-xs font-mono-tabular text-zinc-600">
               <div>
-                SWAP Number: <strong className="text-zinc-900">{user.swap_number}</strong>
+                SWAP Number: <strong className="text-zinc-900">{user.}</strong>
               </div>
               {user.is_vip && user.likes_count !== null && (
                 <div>
@@ -1434,7 +1453,7 @@ export function LikesAndVipView({
                       type="button"
                       onClick={() => {
                         setSettingsModalOpen(false);
-                        void onSelectUser(person.swap_number);
+                        void onSelectUser(person.);
                       }}
                       className="w-full p-3 rounded-xl bg-zinc-50 hover:bg-violet-50 border border-zinc-200 flex items-center justify-between text-left cursor-pointer"
                     >
@@ -1447,7 +1466,7 @@ export function LikesAndVipView({
                             @{person.username}
                           </div>
                           <div className="text-[11px] font-mono-tabular text-zinc-500">
-                            {person.swap_number}
+                            {person.}
                           </div>
                         </div>
                       </div>
