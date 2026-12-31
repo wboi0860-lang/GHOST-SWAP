@@ -68,13 +68,11 @@ function hasDisallowedLinkOrPhone(text: string): string | null {
 }
 
 function sortVipFirst(list: ChatMessage[]): ChatMessage[] {
-  return [...list].sort((a, b) => {
-    if (a.sender_is_vip !== b.sender_is_vip) {
-      return a.sender_is_vip ? -1 : 1;
-    }
-    return a.created_at.localeCompare(b.created_at);
-  });
-}
+    return [...list].sort((a, b) =>
+        a.created_at.localeCompare(b.created_at)
+          );
+          }
+
 
 export function ChatWorkspace({
   currentUser,

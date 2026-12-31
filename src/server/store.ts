@@ -4326,14 +4326,9 @@ function enrichAndSortMessages(
     };
   });
 
-  // VIP users' messages appear first, preserving chronological order within VIP and standard groups
-  return enriched.sort((a, b) => {
-    if (a.sender_is_vip !== b.sender_is_vip) {
-      return a.sender_is_vip ? -1 : 1;
-    }
-    return a.created_at.localeCompare(b.created_at);
-  });
-}
+  return enriched.sort((a, b) =>
+      a.created_at.localeCompare(b.created_at)
+      );
 
 export async function getMessagesForMatch(
   ghostId: string,
