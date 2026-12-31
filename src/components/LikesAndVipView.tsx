@@ -264,7 +264,7 @@ export function LikesAndVipView({
                                                             }                                
       async function handleCopySwapNumber() {
             try {
-      await navigator.clipboard.writeText(user.);
+      await navigator.clipboard.writeText(String(user.id));
       setCopiedSwap(true);
       setTimeout(() => setCopiedSwap(false), 1800);
     } catch {
