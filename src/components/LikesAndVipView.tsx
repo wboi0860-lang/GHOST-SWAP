@@ -259,7 +259,7 @@ export function LikesAndVipView({
                                                                     }
                                                                       }
 
-  }  async function handleCopySwapNumber() {
+  async function handleCopySwapNumber() 
     try {
       await navigator.clipboard.writeText(user.swap_number);
       setCopiedSwap(true);
@@ -267,7 +267,7 @@ export function LikesAndVipView({
     } catch {
       setCopiedSwap(false);
     }
-  }
+  
 
   async function handleToggleHoldItem(item: SwapItem) {
     if (itemActionBusyId || item.is_swapped) return;
@@ -1718,4 +1718,4 @@ export function LikesAndVipView({
       )}
     </div>
   );
-
+}
