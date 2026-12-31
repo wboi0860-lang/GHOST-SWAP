@@ -980,13 +980,11 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar (Pinned at Bottom — Nothing Moves It) */}
-      <nav
-        aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-[#0B0A10]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-5 items-center px-1"
-      >
+        <nav className={`${activeTab === 'chats' ? 'hidden' : 'lg:hidden'} fixed bottom-0 left-0 right-0 z-40 h-16 bg-[#0c0c10]/95 backdrop-blur-md border-t border-white/10 flex items-center justify-around px-1`}>
+      
         <button
           type="button"
-          onClick={() => selectTab('swipe')}
+         onClick={() => selectTab('swipe')}
           className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
             activeTab === 'swipe' && !viewedProfile ? 'text-violet-400' : 'text-zinc-400'
           }`}
