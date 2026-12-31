@@ -980,7 +980,7 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar (Pinned at Bottom — Nothing Moves It) */}
-        <nav className={`${activeTab === 'chats' ? 'hidden' : 'lg:hidden'} fixed bottom-0 left-0 right-0 z-40 h-16 bg-[#0c0c10]/95 backdrop-blur-md border-t border-white/10 flex items-center justify-around px-1`}>
+        <nav className={`${activeTab === 'chats' && selectedMatchId ? 'hidden' : 'lg:hidden'} fixed bottom-0 left-0 right-0 z-40 h-16 bg-[#0c0c10]/95 backdrop-blur-md border-t border-white/10 flex items-center justify-around px-1`}>
       
         <button
           type="button"
