@@ -757,7 +757,7 @@ export function ChatWorkspace({
             </div>
 
             {/* Scrollable Paystack Toll Gate + Area Map + Meet & Swap + VIP-First Messages */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-4">
 
               {/* Paystack Pass Confirmation Notice */}
               {!TESTING_UNLOCK_ALL && (tollPassNotice || activeMatch.my_toll_message) && (
