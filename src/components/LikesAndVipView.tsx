@@ -212,8 +212,7 @@ export function LikesAndVipView({
     } finally {
       setAvatarSaving(false);
     }
-  }
-}
+
 
 
   async function handleSaveUsername(e: FormEvent) {
@@ -230,9 +229,9 @@ export function LikesAndVipView({
       setActionError(err instanceof Error ? err.message : 'Failed to save username.');
     }
       }
+    
 
-    }
-  }
+
   async function handleSaveArea(e: FormEvent) {
       e.preventDefault();
           if (!areaInput) return;
@@ -248,9 +247,6 @@ export function LikesAndVipView({
                                                   }
                                                     }
 
-                                                      }
-                                                              }
-
   async function handleSaveName(e: FormEvent) {
         e.preventDefault();
             if (!nameInput.trim()) return;
@@ -265,12 +261,9 @@ export function LikesAndVipView({
                                                           } catch (err) {
                                                                 setActionError(err instanceof Error ? err.message : 'Failed to save name.');
                                                           }
-                                                            }
-                                                              }
-                                                                      }
-                                                                    
-    async function handleCopySwapNumber() {}
-    try {
+                                                            }                                
+      async function handleCopySwapNumber() {
+            try {
       await navigator.clipboard.writeText(user.);
       setCopiedSwap(true);
       setTimeout(() => setCopiedSwap(false), 1800);
@@ -278,6 +271,8 @@ export function LikesAndVipView({
       setCopiedSwap(false);
     }
   }
+  
+
 
   async function handleToggleHoldItem(item: SwapItem) {
     if (itemActionBusyId || item.is_swapped) return;
@@ -336,9 +331,7 @@ export function LikesAndVipView({
       setActionError(err instanceof Error ? err.message : 'Could not delete item.');
     }
       }
-    }
-    }
-    } finally {
+  } finally {}
       setItemActionBusyId(null);
     }
   }
@@ -358,7 +351,7 @@ export function LikesAndVipView({
       setActionError(err instanceof Error ? err.message : 'Could not prepare checkout.');
     }
   }
-
+}
   async function handleConfirmPayment(e: FormEvent) {
     e.preventDefault();
     if (!pendingCheckout || activating) return;
@@ -388,6 +381,7 @@ export function LikesAndVipView({
   }
 }
 
+}
 
   async function handleSwapBack(like: IncomingLike) {
     if (!like.offered_item || matchingId) return;
@@ -407,6 +401,7 @@ export function LikesAndVipView({
     }
   }  
  }
+}
 }
 
 
