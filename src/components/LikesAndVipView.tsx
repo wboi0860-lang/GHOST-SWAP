@@ -330,8 +330,7 @@ export function LikesAndVipView({
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Could not delete item.');
     }
-      }
-  } finally {}
+    finally {
       setItemActionBusyId(null);
     }
   }
