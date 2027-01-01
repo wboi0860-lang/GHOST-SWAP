@@ -760,7 +760,7 @@ export function LikesAndVipView({
               <div className="min-w-0">
                 <div className="text-xs text-zinc-500 font-medium">SWAP Number</div>
                 <div className="font-mono-tabular text-base font-bold text-zinc-900 truncate">
-                  {user.}
+                  {user?.id}
                 </div>
               </div>
             </div>
