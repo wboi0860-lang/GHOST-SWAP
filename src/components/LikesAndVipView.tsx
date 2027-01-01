@@ -378,9 +378,7 @@ export function LikesAndVipView({
       setActivating(false);
     }
   }
-}
 
-}
 
   async function handleSwapBack(like: IncomingLike) {
     if (!like.offered_item || matchingId) return;
