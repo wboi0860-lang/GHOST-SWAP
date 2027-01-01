@@ -397,9 +397,6 @@ export function LikesAndVipView({
       setMatchingId(null);
     }
   }  
- }
-}
-}
 
 
   if (mode === 'likes') {
