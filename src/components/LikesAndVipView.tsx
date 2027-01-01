@@ -1442,7 +1442,7 @@ export function LikesAndVipView({
                       type="button"
                       onClick={() => {
                         setSettingsModalOpen(false);
-                        void onSelectUser(person.);
+                        void onSelectUser(person.ghost_id);
                       }}
                       className="w-full p-3 rounded-xl bg-zinc-50 hover:bg-violet-50 border border-zinc-200 flex items-center justify-between text-left cursor-pointer"
                     >
@@ -1455,7 +1455,7 @@ export function LikesAndVipView({
                             @{person.username}
                           </div>
                           <div className="text-[11px] font-mono-tabular text-zinc-500">
-                            {person.}
+                            {person.ghost_id}
                           </div>
                         </div>
                       </div>
