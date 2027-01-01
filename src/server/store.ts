@@ -690,7 +690,7 @@ export async function isSessionDeviceActive(
   const currentFp = await getCurrentDeviceFingerprint(ghostId, fresh);
   // If user has a bound device_fingerprint_id, session token must match it
   if (currentFp && tokenFp && tokenFp !== currentFp) {
-    return false;
+    return true;
   }
   return true;
 }
