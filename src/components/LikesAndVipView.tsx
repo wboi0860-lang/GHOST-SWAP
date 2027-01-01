@@ -696,7 +696,7 @@ export function LikesAndVipView({
             </div>
 
             <div className="mt-0.5 font-mono-tabular text-lg sm:text-xl font-extrabold tracking-wide text-white">
-              #{user.}
+              #{user?.id}
             </div>
 
             <div className="mt-2.5 inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-medium">
