@@ -1389,7 +1389,7 @@ export function LikesAndVipView({
 
             <div className="rounded-2xl bg-[#F6F5FA] p-4 space-y-1 text-xs font-mono-tabular text-zinc-600">
               <div>
-                SWAP Number: <strong className="text-zinc-900">{user.}</strong>
+                SWAP Number: <strong className="text-zinc-900">{user?.id}</strong>
               </div>
               {user.is_vip && user.likes_count !== null && (
                 <div>
