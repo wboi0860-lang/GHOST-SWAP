@@ -397,12 +397,20 @@ export default function App() {
     }
   }
 
-  async function handleSwipe(item: SwapItem, direction: 'like' | 'hate') {
+    async function handleSwipe(item: SwapItem, direction: 'like' | 'hate') {
     if (swiping) return;
+    const removeCard = () => setDeck((prev) => prev.filter((d) => d.id !== item.id));
+    if (direction === 'like' && item.owner_ghost_id === user?.ghost_id) {
+      setActionBanner('This is your own post, so it cannot be liked.');
+      return;
+    }
+    if (item.liked_by_me) {
+      if (direction === 'hate') removeCard(); // move on, keep the saved like
+      return;
+    }
     setSwiping(true);
     setActionBanner(null);
-    // Optimistically advance deck immediately so swiping feels instantaneous on mobile
-    setDeck((prev) => prev.filter((d) => d.id !== item.id));
+    if (direction === 'hate') removeCard();
     try {
       const offerId =
         activeOfferItems.find((i) => i.id === selectedOfferId)?.id ||
@@ -410,14 +418,21 @@ export default function App() {
         null;
       const res = await submitSwipe(item.id, direction, offerId);
       setUser(res.user);
-
+      if (direction === 'like') {
+        setDeck((prev) =>
+          prev.map((d) =>
+            d.id === item.id
+              ? { ...d, liked_by_me: true, likes_count: (d.likes_count ?? 0) + 1 }
+              : d,
+          ),
+        );
+      }
       if (res.matched && res.match) {
         const newMatch = res.match;
         setMatches((prev) => [newMatch, ...prev.filter((m) => m.id !== newMatch.id)]);
         setCelebratingMatch(newMatch);
       }
     } catch (err) {
-      // Restore card at top if the swipe could not be saved
       setDeck((prev) => (prev.some((d) => d.id === item.id) ? prev : [item, ...prev]));
       setActionBanner(err instanceof Error ? err.message : 'Swipe failed. Check connection.');
     } finally {
