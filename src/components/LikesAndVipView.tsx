@@ -303,8 +303,9 @@ export function LikesAndVipView({
     setItemActionMessage(null);
     setItemActionBusyId(target.id);
     try {
+            alert('calling');
       const res = await markPostedItemSwapped(target.id);
-      onUserUpdated(res.user);
+      alert('done');
       onItemUpdated?.(res.item, res.user);
       setConfirmSwapItem(null);
       setItemActionMessage(`"${target.title}" moved to Swapped history.`);
