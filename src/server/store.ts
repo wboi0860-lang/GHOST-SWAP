@@ -3834,9 +3834,10 @@ export async function recordSwipe(
       created_at: new Date().toISOString(),
     };
 
-    await sb
+    const { error: swipeError } = await sb
       .from('swipes')
-      .upsert(swipeRecord, { onConflict: 'swiper_ghost_id,target_item_id' });
+      .upsert(swipeRecord, {    onConflict: 'swiper_ghost_id,target_item_id' });
+    if (swipeError) throw new Error(swipeError.message);
 
     let createdMatchId: string | null = null;
 
