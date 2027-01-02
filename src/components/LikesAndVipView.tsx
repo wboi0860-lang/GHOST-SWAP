@@ -212,7 +212,7 @@ export function LikesAndVipView({
     } finally {
       setAvatarSaving(false);
     }
-
+  }
 
 
   async function handleSaveUsername(e: FormEvent) {
@@ -351,7 +351,6 @@ export function LikesAndVipView({
       setActionError(err instanceof Error ? err.message : 'Could not prepare checkout.');
     }
   }
-}
   async function handleConfirmPayment(e: FormEvent) {
     e.preventDefault();
     if (!pendingCheckout || activating) return;
@@ -1702,7 +1701,7 @@ export function LikesAndVipView({
               <button
                 type="button"
                 disabled={itemActionBusyId === confirmSwapItem.id}
-                onClick={() => { alert('clicked'); void handleConfirmMarkSwapped(); }}
+                onClick={() => { alert('clicked'); void handle(); }}
                 className="flex-1 min-h-[44px] rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
               >
                 {itemActionBusyId === confirmSwapItem.id ? 'Updating...' : 'Mark Swapped TEST'}
