@@ -309,7 +309,7 @@ export function LikesAndVipView({
       setConfirmSwapItem(null);
       setItemActionMessage(`"${target.title}" moved to Swapped history.`);
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : 'Could not mark item as swapped.');
+            alert(err instanceof Error ? err.message : 'Could not mark item as swapped.');
     } finally {
       setItemActionBusyId(null);
     }
