@@ -298,7 +298,7 @@ export function LikesAndVipView({
 
   async function handleConfirmMarkSwapped() {
     const target = confirmSwapItem;
-    if (!target || itemActionBusyId) return;
+        if (!target || itemActionBusyId) { setActionError("Blocked busy=" + itemActionBusyId); return; }
     setActionError(null);
     setItemActionMessage(null);
     setItemActionBusyId(target.id);
