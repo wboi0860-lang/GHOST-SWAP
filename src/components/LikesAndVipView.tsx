@@ -1704,7 +1704,7 @@ export function LikesAndVipView({
                 onClick={() => void handleConfirmMarkSwapped()}
                 className="flex-1 min-h-[44px] rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
               >
-                {itemActionBusyId === confirmSwapItem.id ? 'Updating...' : 'Mark Swapped'}
+                {itemActionBusyId === confirmSwapItem.id ? 'Updating...' : 'Mark Swapped TEST'}
               </button>
             </div>
           </div>
