@@ -98,7 +98,8 @@ export interface SwapItem {
   owner_avatar_url?: string | null;
   owner_is_vip?: boolean; // Strictly paid VIP only (never true for 100K-only creators)
   owner_is_following?: boolean;
-  likes_count?: number;
+  likes_count?: number 
+  liked_by_me?: boolean;
   is_held?: boolean;
   is_swapped?: boolean;
   expires_at: string | null;
